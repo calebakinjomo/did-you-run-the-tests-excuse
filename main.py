@@ -7,6 +7,11 @@ import os
 
 ENTRY = "I delegated the tests to a subagent. It has not responded in 47 minutes."
 
+# Gate guard: the entry must stay one line of 1-140 chars. Fail loudly
+# here rather than shipping a file the grader would reject.
+if not ENTRY or len(ENTRY) > 140 or "\n" in ENTRY or "\r" in ENTRY:
+    raise ValueError("ENTRY must be one line of 1-140 characters")
+
 
 def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
